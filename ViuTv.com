@@ -1,834 +1,1190 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Vie Tv | منصة المسلسلات التركية والأفلام العالمية</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viu Tv | أحدث الأفلام والمسلسلات التركية والعالمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            pistachio: {
+              200: '#d9f99d',
+              300: '#bef264',
+              400: '#a3e635',
+              500: '#93c572',
+              600: '#84cc16',
+              700: '#65a30d',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #070907;
+      color: #f4f7f2;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(163, 230, 53, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 15%, rgba(147, 197, 114, 0.11), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(132, 204, 22, 0.09), transparent 45%);
+    }
 
-    <!-- خط Cairo العربي -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    .pistachio-glass {
+      background: rgba(18, 24, 16, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(163, 230, 53, 0.22);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
 
-    <!-- مكتبة Tailwind CSS للتنسيق المتجاوب -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    .pistachio-nav {
+      background: rgba(9, 12, 8, 0.84);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid rgba(163, 230, 53, 0.18);
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        cairo: ['Cairo', 'sans-serif'],
-                    }
-                }
-            }
-        };
-    </script>
+    .pistachio-btn {
+      background: linear-gradient(135deg, #a3e635 0%, #93c572 55%, #84cc16 100%);
+      color: #090d07;
+      font-weight: 800;
+      box-shadow: 0 6px 22px rgba(163, 230, 53, 0.26);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
 
-    <style>
-        * {
-            -webkit-tap-highlight-color: transparent;
-            box-sizing: border-box;
-        }
+    .pistachio-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(163, 230, 53, 0.36);
+    }
 
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: #ffffff;
-            background-image:
-                radial-gradient(at 0% 0%, rgba(250, 204, 21, 0.34) 0px, transparent 52%),
-                radial-gradient(at 100% 0%, rgba(254, 240, 138, 0.58) 0px, transparent 52%),
-                radial-gradient(at 100% 100%, rgba(234, 179, 8, 0.25) 0px, transparent 52%),
-                radial-gradient(at 0% 100%, rgba(255, 255, 255, 0.96) 0px, transparent 52%);
-            background-attachment: fixed;
-            color: #0f172a;
-            overflow-x: hidden;
-        }
+    .pistachio-btn:active {
+      transform: scale(0.98);
+    }
 
-        /* تأثيرات الزجاج (Glassmorphism) */
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.80);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.96);
-            box-shadow: 0 10px 30px -5px rgba(234, 179, 8, 0.14), 0 4px 14px -2px rgba(15, 23, 42, 0.04);
-        }
+    .media-card {
+      background: rgba(16, 22, 14, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(163, 230, 53, 0.16);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
 
-        .glass-navbar {
-            background: rgba(255, 255, 255, 0.90);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(250, 204, 21, 0.6);
-            box-shadow: 0 4px 20px rgba(234, 179, 8, 0.12);
-        }
+    .media-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(163, 230, 53, 0.52);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.65), 0 0 20px rgba(163, 230, 53, 0.12);
+    }
 
-        .glass-card {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.98);
-            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-        }
+    .modal-backdrop {
+      background: rgba(4, 6, 4, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
 
-        .glass-card:hover {
-            transform: translateY(-4px);
-            border-color: #facc15;
-            box-shadow: 0 18px 32px -8px rgba(234, 179, 8, 0.28);
-        }
-
-        .glass-modal-backdrop {
-            background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-        }
-
-        .glass-input {
-            background: rgba(255, 255, 255, 0.96);
-            border: 1.5px solid rgba(203, 213, 225, 0.9);
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .glass-input:focus {
-            background: #ffffff;
-            border-color: #eab308;
-            box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.32);
-            outline: none;
-        }
-
-        /* عزل الكرات الضبابية عن اعتراض النقرات واللمس */
-        .ambient-blob {
-            position: fixed;
-            border-radius: 9999px;
-            filter: blur(80px);
-            z-index: -10;
-            pointer-events: none;
-            user-select: none;
-            opacity: 0.65;
-        }
-
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.5);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #facc15;
-            border-radius: 9999px;
-        }
-    </style>
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0e0a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(163, 230, 53, 0.32);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(163, 230, 53, 0.55);
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-yellow-300 selection:text-slate-900">
-
-    <!-- إضاءات خلفية تجميلية غير تفاعلية -->
-    <div class="ambient-blob w-80 h-80 bg-yellow-300/45 -top-16 -right-16"></div>
-    <div class="ambient-blob w-96 h-96 bg-amber-200/45 top-1/3 -left-24"></div>
-    <div class="ambient-blob w-72 h-72 bg-yellow-400/30 bottom-10 right-1/4"></div>
-
-    <!-- =====================================================================
-         الشريط العلوي الزجاجي (Header)
-    ====================================================================== -->
-    <header class="glass-navbar sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap items-center justify-between gap-2.5 py-3">
-
-                <!-- شعار Vie Tv -->
-                <button type="button" onclick="window.resetFilters()" class="flex items-center gap-2.5 text-right cursor-pointer focus:outline-none">
-                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-yellow-400 to-amber-500 flex items-center justify-center shadow-md shadow-yellow-500/30 shrink-0">
-                        <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                            <rect x="2" y="7" width="20" height="15" rx="2.5"></rect>
-                            <polyline points="17 2 12 7 7 2"></polyline>
-                        </svg>
-                    </div>
-                    <div class="flex flex-col">
-                        <div class="flex items-center gap-1">
-                            <span class="text-xl sm:text-2xl font-black tracking-tight text-slate-900">Vie</span>
-                            <span class="text-xl sm:text-2xl font-black tracking-tight px-2 py-0.5 rounded-lg bg-yellow-400 text-slate-950 shadow-sm">Tv</span>
-                        </div>
-                        <span class="text-[10px] sm:text-[11px] font-bold text-slate-500">الدراما التركية والأفلام العالمية</span>
-                    </div>
-                </button>
-
-                <!-- أزرار التصفية (سطح المكتب) -->
-                <nav class="hidden lg:flex items-center gap-1.5 bg-white/80 p-1.5 rounded-2xl border border-white shadow-inner">
-                    <button type="button" onclick="window.setFilter('all')" id="nav-filter-all" class="filter-btn px-4 py-2 rounded-xl text-sm font-black transition-all bg-yellow-400 text-slate-950 shadow-sm cursor-pointer">
-                        الكل
-                    </button>
-                    <button type="button" onclick="window.setFilter('turkish')" id="nav-filter-turkish" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-white transition-all cursor-pointer">
-                        مسلسلات تركية
-                    </button>
-                    <button type="button" onclick="window.setFilter('movies')" id="nav-filter-movies" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-white transition-all cursor-pointer">
-                        أفلام عالمية
-                    </button>
-                </nav>
-
-                <!-- أدوات البحث والنسخ الاحتياطي وزر النشر -->
-                <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
-                    <div class="relative flex-1 sm:w-52 md:w-64">
-                        <input type="text" id="searchInput" oninput="window.handleSearch(this.value)" placeholder="ابحث عن مسلسل أو فيلم..."
-                            class="glass-input w-full pl-3 pr-9 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold text-slate-800 placeholder-slate-400">
-                        <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                        </svg>
-                    </div>
-
-                    <button type="button" onclick="window.exportLibraryJSON()" title="تصدير نسخة احتياطية" class="hidden sm:flex items-center gap-1 p-2.5 rounded-2xl bg-white/90 hover:bg-yellow-50 text-slate-700 border border-slate-200/80 text-xs font-bold cursor-pointer">
-                        <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="7 10 12 15 17 10"></polyline>
-                            <line x1="12" y1="15" x2="12" y2="3"></line>
-                        </svg>
-                        <span class="hidden md:inline">تصدير</span>
-                    </button>
-
-                    <label title="استيراد نسخة احتياطية JSON" class="hidden sm:flex items-center gap-1 p-2.5 rounded-2xl bg-white/90 hover:bg-yellow-50 text-slate-700 border border-slate-200/80 text-xs font-bold cursor-pointer">
-                        <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="17 8 12 3 7 8"></polyline>
-                            <line x1="12" y1="3" x2="12" y2="15"></line>
-                        </svg>
-                        <span class="hidden md:inline">استيراد</span>
-                        <input type="file" accept=".json,application/json" onchange="window.importLibraryJSON(event)" class="hidden">
-                    </label>
-
-                    <!-- زر نشر جديد -->
-                    <button type="button" id="mainPublishTriggerBtn" onclick="window.openPublishModal()"
-                        class="flex items-center gap-1.5 bg-gradient-to-l from-yellow-400 via-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-slate-950 font-black text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-2xl shadow-lg shadow-yellow-500/30 active:scale-95 transition-transform whitespace-nowrap cursor-pointer shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <line x1="12" y1="8" x2="12" y2="16"></line>
-                            <line x1="8" y1="12" x2="16" y2="12"></line>
-                        </svg>
-                        <span>+ نشر جديد</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- شريط التصفية السريع للهواتف -->
-            <div class="flex lg:hidden items-center gap-2 pb-3">
-                <button type="button" onclick="window.setFilter('all')" id="mob-filter-all" class="filter-btn-mob flex-1 py-2 px-3 rounded-xl text-xs font-black bg-yellow-400 text-slate-950 shadow-sm text-center cursor-pointer">
-                    الكل
-                </button>
-                <button type="button" onclick="window.setFilter('turkish')" id="mob-filter-turkish" class="filter-btn-mob flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-white/85 text-slate-700 text-center cursor-pointer">
-                    مسلسلات تركية
-                </button>
-                <button type="button" onclick="window.setFilter('movies')" id="mob-filter-movies" class="filter-btn-mob flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-white/85 text-slate-700 text-center cursor-pointer">
-                    أفلام عالمية
-                </button>
-            </div>
+<body>
+  <!-- شريط التنقل العلوي -->
+  <header class="pistachio-nav sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl pistachio-btn flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-[#090d07]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14Z"/>
+          </svg>
         </div>
-    </header>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xl sm:text-2xl font-black tracking-tight text-pistachio-400">Viu Tv</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-pistachio-400/15 text-pistachio-300 border border-pistachio-400/30">
+              بث مباشر
+            </span>
+          </div>
+          <p class="text-xs text-pistachio-200/75">أفلام تركية • مسلسلات تركية • أفلام عالمية</p>
+        </div>
+      </div>
 
-    <!-- =====================================================================
-         المحتوى الرئيسي (Main)
-    ====================================================================== -->
-    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 w-full flex-1">
-
-        <!-- بانر وضع التخزين الاحتياطي في حال رفض المتصفح IndexedDB -->
-        <div id="storageModeBanner" class="hidden mb-4 bg-amber-100 border border-amber-400 text-amber-950 rounded-2xl p-3 text-xs font-bold flex items-center justify-between gap-2">
-            <span>⚠️ وضع الذاكرة الفورية مفعّل: المتصفح قيد قاعدة البيانات الدائمة، لذا ستعمل جميع الأزرار والفيديوهات فوراً طوال الجلسة الحالية (يُنصح بتصدير نسخة JSON).</span>
-            <button type="button" onclick="document.getElementById('storageModeBanner').classList.add('hidden')" class="px-2.5 py-1 rounded-lg bg-amber-900 text-white text-[11px] font-black shrink-0 cursor-pointer">حسناً</button>
+      <div class="flex items-center gap-2.5 flex-1 sm:flex-initial justify-end">
+        <div class="relative flex-1 sm:w-64">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="ابحث عن فيلم أو مسلسل..."
+            oninput="renderAll()"
+            class="w-full rounded-xl bg-black/55 border border-pistachio-400/25 px-3.5 py-2 text-sm text-white placeholder:text-pistachio-200/45 focus:outline-none focus:border-pistachio-400"
+          />
         </div>
 
-        <!-- قسم العرض الرئيسي المميز (Hero Section) -->
-        <section id="heroSection" class="mb-7"></section>
+        <button
+          id="openPublishBtn"
+          type="button"
+          onclick="openPublishModal()"
+          class="pistachio-btn px-4 py-2.5 rounded-xl text-sm flex items-center gap-1.5 cursor-pointer shrink-0"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>نشر جديد</span>
+        </button>
+      </div>
+    </div>
 
-        <!-- شريط عنوان المكتبة وعدد الأعمال -->
-        <div id="libraryHeaderBar" class="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <div class="flex items-center gap-2.5">
-                <div class="w-2 h-8 rounded-full bg-yellow-400 shadow-sm"></div>
-                <div>
-                    <h2 id="sectionHeading" class="text-lg sm:text-2xl font-black text-slate-900">مكتبة Vie Tv المنشورة</h2>
-                    <p class="text-xs text-slate-500 font-semibold">اختر الفيديوهات والحلقات مباشرة من ذاكرة هاتفك وشاهدها فوراً</p>
-                </div>
-            </div>
+    <!-- أزرار التصفية السريعة -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 flex items-center gap-2 overflow-x-auto">
+      <button type="button" data-cat="latest_turkish_movies" onclick="setCategory('latest_turkish_movies')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap transition"></button>
+      <button type="button" data-cat="all" onclick="setCategory('all')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap transition"></button>
+      <button type="button" data-cat="turkish_series" onclick="setCategory('turkish_series')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap transition"></button>
+      <button type="button" data-cat="world_movies" onclick="setCategory('world_movies')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap transition"></button>
+    </div>
+  </header>
 
-            <div id="itemsCountBadge" class="glass-panel px-3.5 py-2 rounded-xl text-xs font-black text-slate-800 flex items-center gap-1.5">
-                <span>0 عمل محفوظ</span>
-            </div>
+  <!-- المحتوى الرئيسي -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-8">
+    <!-- واجهة العرض الرئيسية (أحدث الأفلام التركية) -->
+    <section id="heroSection" class="pistachio-glass rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pistachio-400/15 border border-pistachio-400/35 text-pistachio-300 text-xs font-bold">
+            <span>أحدث الأفلام التركية على Viu Tv</span>
+          </div>
+          <h1 id="heroTitle" class="text-2xl sm:text-4xl font-black text-pistachio-300 leading-tight"></h1>
+          <p id="heroDesc" class="text-sm sm:text-base text-pistachio-100/80 leading-relaxed"></p>
         </div>
 
-        <!-- شبكة البطاقات (Grid) -->
-        <section id="mediaGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6"></section>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button
+            id="heroWatchBtn"
+            type="button"
+            class="pistachio-btn px-5 py-2.5 rounded-xl text-sm flex items-center gap-2 cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14Z"/>
+            </svg>
+            <span>مشاهدة الآن</span>
+          </button>
 
-        <!-- واجهة الترحيب عند خلو المكتبة -->
-        <div id="emptyState" class="hidden glass-panel rounded-3xl p-6 sm:p-12 text-center my-4 border-2 border-dashed border-yellow-400">
-            <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-yellow-300 to-amber-400 text-slate-950 flex items-center justify-center mx-auto mb-5 shadow-lg shadow-yellow-400/30">
-                <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
-                </svg>
+          <button
+            type="button"
+            onclick="openPublishModal()"
+            class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white/5 hover:bg-white/10 text-pistachio-300 border border-pistachio-400/30 cursor-pointer transition"
+          >
+            + إضافة عمل أو حلقات من الهاتف
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 relative min-h-[240px] sm:min-h-[300px] bg-black/60">
+        <img id="heroPoster" src="" alt="غلاف أحدث فيلم تركي" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#070907] via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#121810] lg:via-transparent lg:to-transparent"></div>
+      </div>
+    </section>
+
+    <!-- شبكة الأعمال -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h2 id="sectionHeading" class="text-xl sm:text-2xl font-extrabold text-pistachio-300">أحدث الأفلام التركية</h2>
+          <p id="sectionCount" class="text-xs text-pistachio-200/70 mt-0.5"></p>
+        </div>
+      </div>
+
+      <div id="itemsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+
+      <div id="emptyState" class="hidden pistachio-glass rounded-2xl p-8 text-center space-y-3">
+        <p class="text-base font-bold text-pistachio-300">لا توجد أعمال مطابقة حالياً</p>
+        <p class="text-xs text-pistachio-200/70">اضغط على زر "نشر جديد" لإضافة فيلم أو مسلسل وحلقاته مباشرة من هاتفك.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة النشر والتعديل وتحميل الصور والحلقات من الهاتف -->
+  <div id="publishModal" class="hidden fixed inset-0 z-50 modal-backdrop overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-2xl mx-auto pistachio-glass rounded-3xl p-5 sm:p-7 my-4 space-y-5">
+      <div class="flex items-center justify-between border-b border-pistachio-400/20 pb-3.5">
+        <div>
+          <h3 id="publishModalTitle" class="text-lg sm:text-xl font-black text-pistachio-300">نشر عمل جديد من الهاتف</h3>
+          <p class="text-xs text-pistachio-200/70">اختر صورة المسلسل أو الفيلم وحمّل الحلقات مباشرة من ذاكرة الهاتف دون روابط</p>
+        </div>
+        <button
+          type="button"
+          onclick="closePublishModal()"
+          class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-pistachio-200 flex items-center justify-center cursor-pointer text-lg font-bold"
+          aria-label="إغلاق"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form id="publishForm" onsubmit="handlePublishSubmit(event)" class="space-y-4">
+        <input type="hidden" id="editItemId" value="" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-pistachio-300 mb-1.5">اسم المسلسل أو الفيلم *</label>
+            <input
+              id="itemTitle"
+              type="text"
+              required
+              placeholder="مثال: ليلى أو قصر العشاق"
+              class="w-full rounded-xl bg-black/55 border border-pistachio-400/25 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pistachio-400"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-pistachio-300 mb-1.5">التصنيف *</label>
+            <select
+              id="itemCategory"
+              onchange="toggleCategoryFields()"
+              class="w-full rounded-xl bg-black/75 border border-pistachio-400/25 px-3.5 py-2.5 text-sm text-pistachio-200 focus:outline-none focus:border-pistachio-400"
+            >
+              <option value="latest_turkish_movies">أحدث فيلم تركي</option>
+              <option value="turkish_series">مسلسل تركي (حلقات من الهاتف)</option>
+              <option value="world_movies">فيلم عالمي</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-pistachio-300 mb-1.5">السنة / التقييم</label>
+            <input
+              id="itemMeta"
+              type="text"
+              placeholder="مثال: 2026 • 8.7★"
+              class="w-full rounded-xl bg-black/55 border border-pistachio-400/25 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pistachio-400"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-pistachio-300 mb-1.5">تحميل صورة المسلسل / الغلاف من الهاتف</label>
+            <label class="w-full rounded-xl bg-pistachio-400/10 hover:bg-pistachio-400/20 border border-dashed border-pistachio-400/45 px-3.5 py-2.5 text-xs font-bold text-pistachio-300 flex items-center justify-center gap-2 cursor-pointer transition">
+              <span>اختيار صورة من الهاتف</span>
+              <input
+                id="posterFileInput"
+                type="file"
+                accept="image/*"
+                onchange="handlePosterSelected(event)"
+                class="hidden"
+              />
+            </label>
+          </div>
+        </div>
+
+        <!-- معاينة صورة المسلسل المختارة -->
+        <div id="posterPreviewBox" class="hidden rounded-2xl bg-black/50 border border-pistachio-400/20 p-3 flex items-center gap-3">
+          <img id="posterPreviewImg" src="" alt="معاينة الصورة" class="w-16 h-20 rounded-xl object-cover shrink-0 border border-pistachio-400/30" />
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold text-pistachio-300">تم تجهيز صورة المسلسل من الهاتف</p>
+            <p id="posterFileName" class="text-[11px] text-pistachio-200/70 truncate mt-0.5"></p>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-pistachio-300 mb-1.5">نبذة قصيرة</label>
+          <textarea
+            id="itemDesc"
+            rows="2"
+            placeholder="اكتب وصفاً مختصراً للعمل..."
+            class="w-full rounded-xl bg-black/55 border border-pistachio-400/25 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-pistachio-400"
+          ></textarea>
+        </div>
+
+        <!-- قسم تحميل فيديو الفيلم من الهاتف (للأفلام التركية والعالمية) -->
+        <div id="movieUploadSection" class="rounded-2xl bg-black/45 border border-pistachio-400/20 p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-pistachio-300">ملف الفيلم من الهاتف (بدون رابط خارجي)</span>
+            <span id="movieFileStatus" class="text-[11px] text-pistachio-200/70">لم يتم اختيار ملف</span>
+          </div>
+          <label class="w-full rounded-xl bg-pistachio-400/15 hover:bg-pistachio-400/25 border border-pistachio-400/40 px-4 py-2.5 text-xs font-extrabold text-pistachio-300 flex items-center justify-center gap-2 cursor-pointer transition">
+            <span>تحميل فيديو الفيلم من ذاكرة الهاتف</span>
+            <input
+              id="movieFileInput"
+              type="file"
+              accept="video/*"
+              onchange="handleMovieFileSelected(event)"
+              class="hidden"
+            />
+          </label>
+        </div>
+
+        <!-- قسم تحميل حلقات المسلسل من الهاتف (بدون رابط خارجي) -->
+        <div id="episodesUploadSection" class="hidden rounded-2xl bg-black/45 border border-pistachio-400/25 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h4 class="text-xs sm:text-sm font-extrabold text-pistachio-300">حلقات المسلسل من الهاتف</h4>
+              <p class="text-[11px] text-pistachio-200/70">أضف كل حلقة واختر ملف الفيديو مباشرة من هاتفك دون روابط</p>
             </div>
-            <h3 class="text-xl sm:text-3xl font-black text-slate-900 mb-2.5">منصتك الخاصة Vie Tv جاهزة للنشر!</h3>
-            <p class="text-slate-600 text-xs sm:text-base max-w-xl mx-auto mb-6 leading-relaxed font-semibold">
-                انشر مسلسلاتك التركية بحلقاتها الكاملة وأفلامك العالمية مباشرة من ذاكرة هاتفك. اضغط على الزر أدناه لاختيار الغلاف والفيديوهات من جهازك.
-            </p>
-            <button type="button" onclick="window.openPublishModal()" class="inline-flex items-center gap-2.5 bg-gradient-to-l from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-slate-950 font-black text-sm sm:text-base px-7 py-4 rounded-2xl shadow-xl shadow-yellow-500/30 active:scale-95 transition-transform cursor-pointer">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="12" y1="8" x2="12" y2="16"></line>
-                    <line x1="8" y1="12" x2="16" y2="12"></line>
-                </svg>
-                <span>+ نشر أول مسلسل أو فيلم الآن</span>
+            <button
+              type="button"
+              onclick="addEpisodeDraft()"
+              class="pistachio-btn px-3 py-1.5 rounded-xl text-xs cursor-pointer shrink-0"
+            >
+              + إضافة حلقة
             </button>
+          </div>
+
+          <div id="episodesDraftList" class="space-y-2.5 max-h-64 overflow-y-auto pr-0.5"></div>
         </div>
 
-    </main>
-
-    <!-- =====================================================================
-         التذييل الزجاجي (Footer)
-    ====================================================================== -->
-    <footer class="glass-panel border-t border-white mt-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-xl bg-yellow-400 flex items-center justify-center font-black text-slate-950 text-xs">Tv</div>
-                <div>
-                    <span class="text-sm font-black text-slate-900">Vie <span class="text-amber-500">Tv</span></span>
-                    <p class="text-[11px] text-slate-500 font-semibold">منصة نشر المسلسلات التركية والأفلام العالمية مباشرة من الهاتف.</p>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-2">
-                <button type="button" onclick="window.exportLibraryJSON()" class="sm:hidden px-3 py-2 rounded-xl bg-white text-slate-700 border border-slate-200 text-xs font-bold cursor-pointer">
-                    تصدير
-                </button>
-                <button type="button" onclick="window.openPublishModal()" class="px-4 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 text-xs font-black shadow-sm cursor-pointer">
-                    + نشر جديد
-                </button>
-            </div>
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-pistachio-400/15">
+          <button
+            type="button"
+            onclick="closePublishModal()"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/5 hover:bg-white/10 text-pistachio-200 cursor-pointer"
+          >
+            إلغاء
+          </button>
+          <button
+            type="submit"
+            class="pistachio-btn px-6 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer"
+          >
+            حفظ ونشر الآن
+          </button>
         </div>
-    </footer>
+      </form>
+    </div>
+  </div>
 
-    <!-- =====================================================================
-         نافذة النشر والتعديل المنبثقة (Publish Modal)
-    ====================================================================== -->
-    <div id="publishModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 glass-modal-backdrop overflow-y-auto">
-        <div class="glass-panel bg-white/95 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-white p-4 sm:p-6 relative my-auto">
+  <!-- نافذة المشاهدة والحلقات -->
+  <div id="playerModal" class="hidden fixed inset-0 z-50 modal-backdrop overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-5xl mx-auto pistachio-glass rounded-3xl p-4 sm:p-6 my-4 space-y-4">
+      <div class="flex items-center justify-between gap-3 border-b border-pistachio-400/20 pb-3">
+        <div>
+          <h3 id="playerTitle" class="text-lg sm:text-2xl font-black text-pistachio-300"></h3>
+          <p id="playerSubtitle" class="text-xs text-pistachio-200/75"></p>
+        </div>
+        <button
+          type="button"
+          onclick="closePlayerModal()"
+          class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-pistachio-200 flex items-center justify-center cursor-pointer text-lg font-bold shrink-0"
+        >
+          ✕
+        </button>
+      </div>
 
-            <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-200/80 sticky top-0 bg-white/95 z-10 pt-1">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-2xl bg-yellow-400 flex items-center justify-center text-slate-950 shadow-sm shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="17 8 12 3 7 8"></polyline>
-                            <line x1="12" y1="3" x2="12" y2="15"></line>
-                        </svg>
-                    </div>
-                    <div>
-                        <h3 id="modalTitle" class="text-base sm:text-xl font-black text-slate-900">نشر عمل جديد من الهاتف</h3>
-                        <p class="text-[11px] text-slate-500 font-semibold">اختر البوستر والفيديوهات من ذاكرة جهازك</p>
-                    </div>
-                </div>
-                <button type="button" onclick="window.closePublishModal()" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-red-100 text-slate-700 hover:text-red-600 flex items-center justify-center font-black text-lg cursor-pointer">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div id="playerMainCol" class="lg:col-span-12 space-y-3">
+          <div class="rounded-2xl overflow-hidden bg-black border border-pistachio-400/25 aspect-video flex items-center justify-center relative">
+            <video
+              id="mainVideoPlayer"
+              controls
+              playsinline
+              class="w-full h-full object-contain bg-black"
+            ></video>
+          </div>
+          <p id="playerDesc" class="text-xs sm:text-sm text-pistachio-100/80 leading-relaxed"></p>
+        </div>
+
+        <div id="episodesSidebar" class="hidden lg:col-span-4 rounded-2xl bg-black/50 border border-pistachio-400/20 p-3.5 space-y-2.5 max-h-[420px] overflow-y-auto">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-pistachio-300">قائمة الحلقات</span>
+            <button
+              id="quickAddEpisodeBtn"
+              type="button"
+              class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-pistachio-400/15 text-pistachio-300 border border-pistachio-400/30 cursor-pointer"
+            >
+              + إضافة حلقة
+            </button>
+          </div>
+          <div id="playerEpisodesList" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعار خفيف -->
+  <div id="toastBox" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl pistachio-btn text-xs sm:text-sm"></div>
+
+  <script>
+    const DB_NAME = 'ViuTvPistachioDB_v1';
+    const STORE_ITEMS = 'items';
+    const STORE_MEDIA = 'mediaFiles';
+
+    const memoryStore = {
+      items: null,
+      media: new Map(),
+    };
+
+    const activeObjectUrls = [];
+
+    const DEFAULT_ITEMS = [
+      {
+        id: 'trk-movie-1',
+        title: 'ليلة الفجر الأخيرة',
+        category: 'latest_turkish_movies',
+        meta: '2026 • فيلم تركي • 8.9★',
+        desc: 'دراما وتشويق تركي حديث تدور أحداثه حول قرار مصيري يقلب موازين العائلة في ليلة واحدة.',
+        posterKey: null,
+        posterDataUrl: makePistachioPoster('ليلة الفجر الأخيرة', 'أحدث فيلم تركي'),
+        movieKey: null,
+        episodes: [],
+        createdAt: Date.now() - 10000,
+      },
+      {
+        id: 'trk-movie-2',
+        title: 'ظل البوسفور',
+        category: 'latest_turkish_movies',
+        meta: '2026 • فيلم تركي • 8.6★',
+        desc: 'فيلم رومانسي درامي تركي يجمع بين الذكريات القديمة واللقاءات غير المتوقعة على ضفاف البوسفور.',
+        posterKey: null,
+        posterDataUrl: makePistachioPoster('ظل البوسفور', 'فيلم تركي جديد'),
+        movieKey: null,
+        episodes: [],
+        createdAt: Date.now() - 20000,
+      },
+      {
+        id: 'trk-series-1',
+        title: 'أسرار الوادي الأخضر',
+        category: 'turkish_series',
+        meta: '2026 • مسلسل تركي',
+        desc: 'مسلسل تركي يضم حلقات مرفوعة مباشرة من الهاتف دون روابط خارجية.',
+        posterKey: null,
+        posterDataUrl: makePistachioPoster('أسرار الوادي الأخضر', 'مسلسل تركي'),
+        movieKey: null,
+        episodes: [],
+        createdAt: Date.now() - 30000,
+      },
+      {
+        id: 'world-movie-1',
+        title: 'أفق بلا حدود',
+        category: 'world_movies',
+        meta: '2026 • فيلم عالمي • 8.5★',
+        desc: 'مغامرة سينمائية عالمية عالية الإيقاع مع إمكانية رفع ملف الفيلم مباشرة من ذاكرة الهاتف.',
+        posterKey: null,
+        posterDataUrl: makePistachioPoster('أفق بلا حدود', 'فيلم عالمي'),
+        movieKey: null,
+        episodes: [],
+        createdAt: Date.now() - 40000,
+      },
+    ];
+
+    let state = {
+      category: 'latest_turkish_movies',
+      items: [],
+      draftPosterDataUrl: '',
+      draftPosterFileName: '',
+      draftMovieKey: null,
+      draftMovieFileName: '',
+      draftEpisodes: [],
+      currentPlayingItemId: null,
+    };
+
+    function makePistachioPoster(title, badge) {
+      const safeTitle = String(title || 'Viu Tv').replace(/[<>&"]/g, '');
+      const safeBadge = String(badge || 'Viu Tv').replace(/[<>&"]/g, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="840" viewBox="0 0 600 840">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#11180e"/>
+            <stop offset="60%" stop-color="#090c08"/>
+            <stop offset="100%" stop-color="#1b2914"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="840" fill="url(#bg)"/>
+        <circle cx="480" cy="140" r="160" fill="#a3e635" fill-opacity="0.12"/>
+        <circle cx="120" cy="700" r="190" fill="#93c572" fill-opacity="0.10"/>
+        <rect x="36" y="36" width="528" height="768" rx="32" fill="none" stroke="#a3e635" stroke-opacity="0.35" stroke-width="2"/>
+        <rect x="64" y="72" width="210" height="44" rx="22" fill="#a3e635" fill-opacity="0.18" stroke="#a3e635" stroke-opacity="0.45"/>
+        <text x="169" y="100" text-anchor="middle" fill="#bef264" font-family="Cairo, sans-serif" font-size="20" font-weight="800">${safeBadge}</text>
+        <text x="300" y="420" text-anchor="middle" fill="#d9f99d" font-family="Cairo, sans-serif" font-size="42" font-weight="900">${safeTitle}</text>
+        <text x="300" y="472" text-anchor="middle" fill="#93c572" font-family="Cairo, sans-serif" font-size="22" font-weight="700">Viu Tv</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2600);
+    }
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) {
+          reject(new Error('IndexedDB غير متوفر'));
+          return;
+        }
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE_ITEMS)) {
+              db.createObjectStore(STORE_ITEMS, { keyPath: 'id' });
+            }
+            if (!db.objectStoreNames.contains(STORE_MEDIA)) {
+              db.createObjectStore(STORE_MEDIA, { keyPath: 'key' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error || new Error('فشل فتح قاعدة البيانات'));
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function loadAllItemsFromStorage() {
+      try {
+        const db = await openDB();
+        const items = await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_ITEMS, 'readonly');
+          const store = tx.objectStore(STORE_ITEMS);
+          const req = store.getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+
+        if (items.length === 0) {
+          for (const item of DEFAULT_ITEMS) {
+            await saveItemToStorage(item);
+          }
+          memoryStore.items = [...DEFAULT_ITEMS];
+          return [...DEFAULT_ITEMS];
+        }
+
+        items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        memoryStore.items = items;
+        return items;
+      } catch (_) {
+        if (!Array.isArray(memoryStore.items) || memoryStore.items.length === 0) {
+          memoryStore.items = [...DEFAULT_ITEMS];
+        }
+        return [...memoryStore.items].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      }
+    }
+
+    async function saveItemToStorage(item) {
+      if (!Array.isArray(memoryStore.items)) {
+        memoryStore.items = [...DEFAULT_ITEMS];
+      }
+      const idx = memoryStore.items.findIndex((x) => x.id === item.id);
+      if (idx >= 0) memoryStore.items[idx] = item;
+      else memoryStore.items.unshift(item);
+
+      try {
+        const db = await openDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_ITEMS, 'readwrite');
+          const store = tx.objectStore(STORE_ITEMS);
+          const req = store.put(item);
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+      } catch (_) {
+        // Fallback to memoryStore automatically
+      }
+    }
+
+    async function deleteItemFromStorage(id) {
+      if (Array.isArray(memoryStore.items)) {
+        memoryStore.items = memoryStore.items.filter((x) => x.id !== id);
+      }
+      try {
+        const db = await openDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_ITEMS, 'readwrite');
+          tx.objectStore(STORE_ITEMS).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (_) {}
+    }
+
+    async function saveMediaBlob(key, fileOrBlob, fileName) {
+      const record = { key, blob: fileOrBlob, name: fileName || 'video' };
+      memoryStore.media.set(key, record);
+      try {
+        const db = await openDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_MEDIA, 'readwrite');
+          const req = tx.objectStore(STORE_MEDIA).put(record);
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+      } catch (_) {
+        // Kept in memoryStore for immediate playback
+      }
+      return key;
+    }
+
+    async function getMediaUrl(key) {
+      if (!key) return null;
+      let record = memoryStore.media.get(key);
+      if (!record) {
+        try {
+          const db = await openDB();
+          record = await new Promise((resolve) => {
+            const tx = db.transaction(STORE_MEDIA, 'readonly');
+            const req = tx.objectStore(STORE_MEDIA).get(key);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          });
+          if (record) memoryStore.media.set(key, record);
+        } catch (_) {}
+      }
+      if (!record || !record.blob) return null;
+      const url = URL.createObjectURL(record.blob);
+      activeObjectUrls.push(url);
+      return url;
+    }
+
+    function setCategory(cat) {
+      state.category = cat;
+      renderAll();
+    }
+
+    function getCategoryLabel(cat) {
+      if (cat === 'latest_turkish_movies') return 'أحدث الأفلام التركية';
+      if (cat === 'turkish_series') return 'مسلسلات تركية';
+      if (cat === 'world_movies') return 'أفلام عالمية';
+      return 'جميع الأعمال';
+    }
+
+    function renderCategoryButtons() {
+      const defs = [
+        { id: 'latest_turkish_movies', label: 'أحدث الأفلام التركية' },
+        { id: 'all', label: 'الكل' },
+        { id: 'turkish_series', label: 'مسلسلات تركية' },
+        { id: 'world_movies', label: 'أفلام عالمية' },
+      ];
+      document.querySelectorAll('.cat-btn').forEach((btn) => {
+        const cat = btn.getAttribute('data-cat');
+        const found = defs.find((d) => d.id === cat);
+        if (found) btn.textContent = found.label;
+        if (cat === state.category) {
+          btn.className = 'cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer whitespace-nowrap transition pistachio-btn';
+        } else {
+          btn.className = 'cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap transition bg-white/5 hover:bg-white/10 text-pistachio-200/85 border border-pistachio-400/20';
+        }
+      });
+    }
+
+    function renderHero() {
+      const turkishMovies = state.items.filter((i) => i.category === 'latest_turkish_movies');
+      const featured = turkishMovies[0] || state.items[0] || DEFAULT_ITEMS[0];
+
+      document.getElementById('heroTitle').textContent = featured.title;
+      document.getElementById('heroDesc').textContent = featured.desc || 'شاهد أحدث الأعمال بجودة عالية على Viu Tv.';
+      const posterSrc = featured.posterDataUrl || makePistachioPoster(featured.title, 'Viu Tv');
+      const heroImg = document.getElementById('heroPoster');
+      heroImg.src = posterSrc;
+      heroImg.onerror = () => {
+        heroImg.src = makePistachioPoster(featured.title, 'Viu Tv');
+      };
+
+      const watchBtn = document.getElementById('heroWatchBtn');
+      watchBtn.onclick = () => openPlayer(featured.id);
+    }
+
+    function renderGrid() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      let list = [...state.items];
+
+      if (state.category !== 'all') {
+        list = list.filter((item) => item.category === state.category);
+      }
+
+      if (q) {
+        list = list.filter(
+          (item) =>
+            (item.title || '').toLowerCase().includes(q) ||
+            (item.desc || '').toLowerCase().includes(q)
+        );
+      }
+
+      document.getElementById('sectionHeading').textContent = getCategoryLabel(state.category);
+      document.getElementById('sectionCount').textContent = `عدد الأعمال المتاحة: ${list.length}`;
+
+      const grid = document.getElementById('itemsGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = list
+        .map((item) => {
+          const poster = item.posterDataUrl || makePistachioPoster(item.title, getCategoryLabel(item.category));
+          const epCount = Array.isArray(item.episodes) ? item.episodes.length : 0;
+          const badgeText =
+            item.category === 'turkish_series'
+              ? `${epCount} حلقة`
+              : item.category === 'latest_turkish_movies'
+              ? 'فيلم تركي'
+              : 'فيلم عالمي';
+
+          return `
+            <article class="media-card rounded-2xl overflow-hidden flex flex-col justify-between">
+              <div class="cursor-pointer relative aspect-[3/4] bg-black/60" onclick="openPlayer('${item.id}')">
+                <img src="${poster}" alt="${escapeAttr(item.title)}" class="w-full h-full object-cover" onerror="this.src='${escapeAttr(makePistachioPoster(item.title, badgeText))}'" />
+                <span class="absolute top-2 right-2 px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-black/75 text-pistachio-300 border border-pistachio-400/35">
+                  ${badgeText}
+                </span>
+              </div>
+              <div class="p-3 space-y-2">
+                <h3 onclick="openPlayer('${item.id}')" class="font-extrabold text-sm text-pistachio-200 hover:text-pistachio-400 cursor-pointer truncate">
+                  ${escapeHtml(item.title)}
+                </h3>
+                <p class="text-[11px] text-pistachio-200/65 truncate">${escapeHtml(item.meta || '')}</p>
+                <div class="flex items-center gap-1.5 pt-1">
+                  <button
+                    type="button"
+                    onclick="openPlayer('${item.id}')"
+                    class="flex-1 py-1.5 rounded-lg text-xs font-extrabold pistachio-btn cursor-pointer"
+                  >
+                    مشاهدة
+                  </button>
+                  <button
+                    type="button"
+                    onclick="openEditModal('${item.id}')"
+                    class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white/5 hover:bg-white/10 text-pistachio-300 border border-pistachio-400/25 cursor-pointer"
+                  >
+                    تعديل
+                  </button>
+                  <button
+                    type="button"
+                    onclick="deleteItem('${item.id}')"
+                    class="px-2 py-1.5 rounded-lg text-xs font-bold bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-400/25 cursor-pointer"
+                    title="حذف"
+                  >
                     ✕
-                </button>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function renderAll() {
+      renderCategoryButtons();
+      renderHero();
+      renderGrid();
+    }
+
+    function openPublishModal(defaultCat) {
+      document.getElementById('publishForm').reset();
+      document.getElementById('editItemId').value = '';
+      document.getElementById('publishModalTitle').textContent = 'نشر عمل جديد من الهاتف';
+      document.getElementById('itemCategory').value = defaultCat || 'latest_turkish_movies';
+
+      state.draftPosterDataUrl = '';
+      state.draftPosterFileName = '';
+      state.draftMovieKey = null;
+      state.draftMovieFileName = '';
+      state.draftEpisodes = [];
+
+      document.getElementById('posterPreviewBox').classList.add('hidden');
+      document.getElementById('movieFileStatus').textContent = 'لم يتم اختيار ملف';
+
+      toggleCategoryFields();
+      if (document.getElementById('itemCategory').value === 'turkish_series') {
+        addEpisodeDraft(1);
+      }
+      renderEpisodeDrafts();
+
+      document.getElementById('publishModal').classList.remove('hidden');
+    }
+
+    function openEditModal(id) {
+      const item = state.items.find((x) => x.id === id);
+      if (!item) return;
+
+      document.getElementById('editItemId').value = item.id;
+      document.getElementById('publishModalTitle').textContent = `تعديل: ${item.title}`;
+      document.getElementById('itemTitle').value = item.title || '';
+      document.getElementById('itemCategory').value = item.category || 'turkish_series';
+      document.getElementById('itemMeta').value = item.meta || '';
+      document.getElementById('itemDesc').value = item.desc || '';
+
+      state.draftPosterDataUrl = item.posterDataUrl || '';
+      state.draftPosterFileName = item.posterDataUrl ? 'صورة محفوظة' : '';
+      state.draftMovieKey = item.movieKey || null;
+      state.draftMovieFileName = item.movieKey ? 'فيديو الفيلم محفوظ' : 'لم يتم اختيار ملف';
+      state.draftEpisodes = Array.isArray(item.episodes)
+        ? item.episodes.map((ep, index) => ({
+            id: ep.id || 'ep-' + Date.now() + '-' + index,
+            number: ep.number || index + 1,
+            title: ep.title || `الحلقة ${index + 1}`,
+            videoKey: ep.videoKey || null,
+            fileName: ep.fileName || (ep.videoKey ? 'فيديو محفوظ من الهاتف' : 'لم يتم اختيار ملف'),
+          }))
+        : [];
+
+      if (state.draftPosterDataUrl) {
+        document.getElementById('posterPreviewImg').src = state.draftPosterDataUrl;
+        document.getElementById('posterFileName').textContent = state.draftPosterFileName;
+        document.getElementById('posterPreviewBox').classList.remove('hidden');
+      } else {
+        document.getElementById('posterPreviewBox').classList.add('hidden');
+      }
+
+      document.getElementById('movieFileStatus').textContent = state.draftMovieFileName;
+      toggleCategoryFields();
+      if (document.getElementById('itemCategory').value === 'turkish_series' && state.draftEpisodes.length === 0) {
+        addEpisodeDraft(1);
+      }
+      renderEpisodeDrafts();
+
+      document.getElementById('publishModal').classList.remove('hidden');
+    }
+
+    function closePublishModal() {
+      document.getElementById('publishModal').classList.add('hidden');
+    }
+
+    function toggleCategoryFields() {
+      const cat = document.getElementById('itemCategory').value;
+      const isSeries = cat === 'turkish_series';
+      document.getElementById('episodesUploadSection').classList.toggle('hidden', !isSeries);
+      document.getElementById('movieUploadSection').classList.toggle('hidden', isSeries);
+      if (isSeries && state.draftEpisodes.length === 0) {
+        addEpisodeDraft(1);
+      }
+    }
+
+    function handlePosterSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 700;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressed = canvas.toDataURL('image/jpeg', 0.82);
+
+          state.draftPosterDataUrl = compressed;
+          state.draftPosterFileName = `${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
+          document.getElementById('posterPreviewImg').src = compressed;
+          document.getElementById('posterFileName').textContent = state.draftPosterFileName;
+          document.getElementById('posterPreviewBox').classList.remove('hidden');
+          showToast('تم اختيار صورة المسلسل من الهاتف');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function handleMovieFileSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const key = 'movie-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+      await saveMediaBlob(key, file, file.name);
+      state.draftMovieKey = key;
+      state.draftMovieFileName = `${file.name} (${(file.size / (1024 * 1024)).toFixed(1)} MB)`;
+      document.getElementById('movieFileStatus').textContent = state.draftMovieFileName;
+      showToast('تم تحميل فيديو الفيلم من الهاتف');
+    }
+
+    function addEpisodeDraft(forcedNum) {
+      const nextNum = forcedNum || state.draftEpisodes.length + 1;
+      state.draftEpisodes.push({
+        id: 'ep-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        number: nextNum,
+        title: `الحلقة ${nextNum}`,
+        videoKey: null,
+        fileName: 'لم يتم اختيار فيديو من الهاتف',
+      });
+      renderEpisodeDrafts();
+    }
+
+    function removeEpisodeDraft(epId) {
+      state.draftEpisodes = state.draftEpisodes.filter((ep) => ep.id !== epId);
+      renderEpisodeDrafts();
+    }
+
+    function updateEpisodeField(epId, field, value) {
+      const ep = state.draftEpisodes.find((x) => x.id === epId);
+      if (!ep) return;
+      ep[field] = value;
+    }
+
+    async function handleEpisodeVideoSelected(epId, event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const ep = state.draftEpisodes.find((x) => x.id === epId);
+      if (!ep) return;
+
+      const key = 'ep-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+      await saveMediaBlob(key, file, file.name);
+      ep.videoKey = key;
+      ep.fileName = `${file.name} (${(file.size / (1024 * 1024)).toFixed(1)} MB)`;
+      renderEpisodeDrafts();
+      showToast(`تم تحميل ${ep.title || 'الحلقة'} من الهاتف`);
+    }
+
+    function renderEpisodeDrafts() {
+      const container = document.getElementById('episodesDraftList');
+      if (!state.draftEpisodes.length) {
+        container.innerHTML = `<p class="text-xs text-pistachio-200/65 text-center py-2">لا توجد حلقات مضافة بعد. اضغط "+ إضافة حلقة".</p>`;
+        return;
+      }
+
+      container.innerHTML = state.draftEpisodes
+        .map((ep, idx) => `
+          <div class="rounded-xl bg-white/5 border border-pistachio-400/20 p-3 space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-black text-pistachio-400 shrink-0">#${idx + 1}</span>
+              <input
+                type="text"
+                value="${escapeAttr(ep.title)}"
+                oninput="updateEpisodeField('${ep.id}', 'title', this.value)"
+                placeholder="عنوان الحلقة"
+                class="flex-1 rounded-lg bg-black/60 border border-pistachio-400/20 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-pistachio-400"
+              />
+              <button
+                type="button"
+                onclick="removeEpisodeDraft('${ep.id}')"
+                class="px-2 py-1 rounded-lg text-xs font-bold bg-red-500/15 text-red-300 cursor-pointer"
+              >
+                حذف
+              </button>
             </div>
 
-            <form id="publishForm" onsubmit="window.handlePublishSubmit(event)" class="space-y-4">
-                <input type="hidden" id="editItemId" value="">
-
-                <!-- اختيار النوع -->
-                <div>
-                    <label class="block text-xs font-extrabold text-slate-800 mb-2">نوع العمل *</label>
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <label class="cursor-pointer">
-                            <input type="radio" name="mediaType" value="turkish" checked onchange="window.toggleMediaTypeFields()" class="peer hidden">
-                            <div class="p-3 rounded-2xl border-2 border-slate-200 bg-white peer-checked:border-yellow-400 peer-checked:bg-yellow-50 flex items-center justify-center gap-2 font-black text-xs sm:text-sm text-slate-700 peer-checked:text-slate-950 transition-all">
-                                <span>📺 مسلسل تركي (حلقات)</span>
-                            </div>
-                        </label>
-                        <label class="cursor-pointer">
-                            <input type="radio" name="mediaType" value="movies" onchange="window.toggleMediaTypeFields()" class="peer hidden">
-                            <div class="p-3 rounded-2xl border-2 border-slate-200 bg-white peer-checked:border-yellow-400 peer-checked:bg-yellow-50 flex items-center justify-center gap-2 font-black text-xs sm:text-sm text-slate-700 peer-checked:text-slate-950 transition-all">
-                                <span>🎬 فيلم عالمي</span>
-                            </div>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- الاسم والتصنيف -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">اسم المسلسل أو الفيلم *</label>
-                        <input type="text" id="inputTitle" required placeholder="مثال: طائر الرفراف / المؤسس عثمان" class="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm font-bold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">التصنيف *</label>
-                        <input type="text" id="inputGenre" required placeholder="مثال: دراما، رومانسي، أكشن" class="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm font-bold">
-                    </div>
-                </div>
-
-                <!-- السنة والتقييم والتمييز -->
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">سنة الإنتاج</label>
-                        <input type="number" id="inputYear" value="2026" min="1950" max="2035" class="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm font-bold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">التقييم (من 10)</label>
-                        <input type="number" id="inputRating" value="9.2" step="0.1" min="1" max="10" class="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm font-bold">
-                    </div>
-                    <div class="col-span-2 sm:col-span-1 flex items-end">
-                        <label class="w-full flex items-center gap-2 p-2.5 rounded-xl bg-yellow-50 border border-yellow-300 cursor-pointer">
-                            <input type="checkbox" id="inputFeatured" class="w-4 h-4 accent-yellow-500 rounded">
-                            <span class="text-xs font-extrabold text-slate-900">تعيين في الواجهة الرئيسية</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- اختيار البوستر من الهاتف -->
-                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-center gap-3.5">
-                    <img id="posterPreviewImg" src="https://placehold.co/300x420/facc15/0f172a?text=Vie+Tv" alt="معاينة البوستر" class="w-20 h-28 object-cover rounded-xl shadow border-2 border-white shrink-0">
-                    <div class="flex-1 w-full text-center sm:text-right space-y-2">
-                        <label class="block text-xs font-extrabold text-slate-800">صورة البوستر (الغلاف)</label>
-                        <p class="text-[11px] text-slate-500">اختر صورة الغلاف من معرض الهاتف وسيتم ضغطها وحفظها تلقائياً.</p>
-                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                            <label class="inline-flex items-center gap-1.5 bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl shadow-sm cursor-pointer active:scale-95">
-                                <span>🖼️ اختيار صورة من الهاتف</span>
-                                <input type="file" id="posterFileInput" accept="image/*" onchange="window.handlePosterFileSelect(event)" class="hidden">
-                            </label>
-                            <span id="posterStatusText" class="text-[11px] font-bold text-slate-500">لم يتم اختيار صورة</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- القصة -->
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">قصة العمل</label>
-                    <textarea id="inputDescription" rows="2" placeholder="اكتب نبذة مختصرة عن أحداث المسلسل أو الفيلم..." class="glass-input w-full px-3.5 py-2 rounded-xl text-sm font-medium"></textarea>
-                </div>
-
-                <!-- قسم اختيار فيديو الفيلم من الهاتف -->
-                <div id="movieStreamSection" class="hidden bg-yellow-50/90 p-4 rounded-2xl border-2 border-yellow-300 space-y-3">
-                    <label class="block text-xs font-black text-slate-900">🎬 ملف فيديو الفيلم (اختر الفيلم من هاتفك) *</label>
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                        <label class="flex items-center justify-center gap-2 bg-gradient-to-l from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-slate-950 font-black text-xs sm:text-sm px-5 py-3 rounded-xl shadow cursor-pointer active:scale-95 shrink-0">
-                            <span>📱 اختيار فيديو الفيلم من الهاتف</span>
-                            <input type="file" id="movieFileInput" accept="video/*" onchange="window.handleMovieFileSelect(event)" class="hidden">
-                        </label>
-                        <div id="movieFileStatus" class="flex-1 bg-white px-3.5 py-2.5 rounded-xl border border-yellow-200 text-xs font-bold text-slate-600 truncate">
-                            لم يتم اختيار ملف فيديو بعد
-                        </div>
-                    </div>
-                    <details class="pt-1">
-                        <summary class="text-[11px] font-bold text-amber-800 cursor-pointer">أو أدخل رابط فيديو مباشر (اختياري)</summary>
-                        <input type="url" id="inputMovieUrl" placeholder="https://example.com/movie.mp4" class="glass-input w-full px-3 py-2 rounded-xl text-xs font-medium text-left mt-1.5" dir="ltr">
-                    </details>
-                </div>
-
-                <!-- قسم إدارة حلقات المسلسل التركي -->
-                <div id="seriesEpisodesSection" class="bg-yellow-50/90 p-4 rounded-2xl border-2 border-yellow-300 space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <label class="text-xs sm:text-sm font-black text-slate-900">📺 حلقات المسلسل (اختر كل حلقة من هاتفك)</label>
-                            <p class="text-[11px] text-slate-500">يمكنك إضافة أي عدد من الحلقات ورفع فيديو كل حلقة من الهاتف</p>
-                        </div>
-                        <button type="button" onclick="window.addEpisodeRow()" class="bg-slate-900 hover:bg-slate-800 text-yellow-400 text-xs font-black px-3.5 py-2 rounded-xl shadow-sm cursor-pointer active:scale-95">
-                            + إضافة حلقة جديدة
-                        </button>
-                    </div>
-
-                    <div id="episodesContainer" class="space-y-3 max-h-64 overflow-y-auto pr-1"></div>
-                </div>
-
-                <!-- مؤشر التقدم أثناء الحفظ -->
-                <div id="savingProgressBox" class="hidden bg-yellow-100 border border-yellow-400 rounded-2xl p-3 flex items-center gap-3">
-                    <div class="w-5 h-5 border-2 border-slate-900 border-t-transparent rounded-full animate-spin shrink-0"></div>
-                    <span class="text-xs font-black text-slate-900">جاري حفظ الفيديو والبيانات، يرجى الانتظار...</span>
-                </div>
-
-                <!-- أزرار الحفظ والإلغاء -->
-                <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-200">
-                    <button type="button" onclick="window.closePublishModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer">
-                        إلغاء
-                    </button>
-                    <button type="submit" id="publishSubmitBtn" class="bg-gradient-to-l from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-slate-950 font-black px-6 py-2.5 rounded-xl shadow-lg shadow-yellow-500/30 cursor-pointer active:scale-95">
-                        <span id="submitBtnText">✓ نشر وحفظ على Vie Tv</span>
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- =====================================================================
-         نافذة مشغل الفيديو وقائمة الحلقات (Player Modal)
-    ====================================================================== -->
-    <div id="playerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 glass-modal-backdrop overflow-y-auto">
-        <div class="glass-panel bg-white/95 rounded-3xl max-w-6xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-white p-3.5 sm:p-6 relative my-auto">
-
-            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
-                <div class="flex items-center gap-2 overflow-hidden">
-                    <span id="playerBadge" class="px-3 py-1 rounded-xl bg-yellow-400 text-slate-950 text-xs font-black shrink-0">مسلسل تركي</span>
-                    <h3 id="playerTitle" class="text-sm sm:text-xl font-black text-slate-900 truncate">عنوان العمل</h3>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                    <button type="button" id="playerEditBtn" class="px-3 py-2 rounded-xl bg-yellow-100 hover:bg-yellow-200 text-amber-900 text-xs font-black cursor-pointer">
-                        + إضافة حلقات / تعديل
-                    </button>
-                    <button type="button" onclick="window.closePlayerModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-red-100 text-slate-700 hover:text-red-600 flex items-center justify-center font-black cursor-pointer">
-                        ✕
-                    </button>
-                </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] text-pistachio-200/75 truncate flex-1">${escapeHtml(ep.fileName || 'لم يتم اختيار فيديو')}</span>
+              <label class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-pistachio-400/15 hover:bg-pistachio-400/25 text-pistachio-300 border border-pistachio-400/35 cursor-pointer shrink-0">
+                <span>اختيار فيديو من الهاتف</span>
+                <input
+                  type="file"
+                  accept="video/*"
+                  onchange="handleEpisodeVideoSelected('${ep.id}', event)"
+                  class="hidden"
+                />
+              </label>
             </div>
+          </div>
+        `)
+        .join('');
+    }
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-                <div id="videoStageWrapper" class="lg:col-span-2 space-y-3">
-                    <div class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-xl border-2 border-yellow-400">
-                        <div id="videoPlayerContainer" class="w-full h-full flex items-center justify-center"></div>
-                    </div>
+    async function handlePublishSubmit(event) {
+      event.preventDefault();
+      const title = (document.getElementById('itemTitle').value || '').trim();
+      if (!title) {
+        showToast('يرجى إدخال اسم المسلسل أو الفيلم');
+        return;
+      }
 
-                    <div class="glass-panel rounded-2xl p-3.5 bg-white/90 space-y-2.5">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <h4 id="currentEpisodeLabel" class="text-sm sm:text-base font-black text-amber-600">مشاهدة ممتعة</h4>
+      const category = document.getElementById('itemCategory').value;
+      const meta = (document.getElementById('itemMeta').value || '').trim();
+      const desc = (document.getElementById('itemDesc').value || '').trim();
+      const existingId = document.getElementById('editItemId').value;
+      const existingItem = existingId ? state.items.find((x) => x.id === existingId) : null;
 
-                            <div id="playbackSpeedControls" class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
-                                <span class="text-[11px] font-bold text-slate-500 px-1">السرعة:</span>
-                                <button type="button" onclick="window.setVideoSpeed(1)" class="speed-btn px-2 py-0.5 rounded-lg text-xs font-black bg-yellow-400 text-slate-950 cursor-pointer">1x</button>
-                                <button type="button" onclick="window.setVideoSpeed(1.25)" class="speed-btn px-2 py-0.5 rounded-lg text-xs font-bold text-slate-600 cursor-pointer">1.25x</button>
-                                <button type="button" onclick="window.setVideoSpeed(1.5)" class="speed-btn px-2 py-0.5 rounded-lg text-xs font-bold text-slate-600 cursor-pointer">1.5x</button>
-                                <button type="button" onclick="window.setVideoSpeed(2)" class="speed-btn px-2 py-0.5 rounded-lg text-xs font-bold text-slate-600 cursor-pointer">2x</button>
-                            </div>
-                        </div>
+      const posterDataUrl =
+        state.draftPosterDataUrl ||
+        (existingItem && existingItem.posterDataUrl) ||
+        makePistachioPoster(title, getCategoryLabel(category));
 
-                        <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-600">
-                            <span class="bg-yellow-100 text-amber-800 px-2.5 py-1 rounded-lg">⭐ <span id="playerRating">9.0</span></span>
-                            <span id="playerYear" class="bg-slate-100 px-2.5 py-1 rounded-lg">2026</span>
-                            <span id="playerGenre" class="bg-slate-100 px-2.5 py-1 rounded-lg">دراما</span>
-                        </div>
-                        <p id="playerDescription" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
-                    </div>
-                </div>
+      const normalizedEpisodes =
+        category === 'turkish_series'
+          ? state.draftEpisodes.map((ep, i) => ({
+              id: ep.id || 'ep-' + Date.now() + '-' + i,
+              number: i + 1,
+              title: (ep.title || '').trim() || `الحلقة ${i + 1}`,
+              videoKey: ep.videoKey || null,
+              fileName: ep.fileName || '',
+            }))
+          : [];
 
-                <div id="playerEpisodesSidebar" class="lg:col-span-1 glass-panel rounded-2xl p-3.5 bg-yellow-50/70 border border-yellow-200 flex flex-col max-h-[500px]">
-                    <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-yellow-200">
-                        <h4 class="font-black text-slate-900 text-sm">📺 قائمة الحلقات</h4>
-                        <span id="episodesCountLabel" class="text-xs font-black bg-yellow-400 text-slate-950 px-2.5 py-0.5 rounded-lg">0 حلقة</span>
-                    </div>
-                    <div id="playerEpisodesList" class="space-y-2 overflow-y-auto flex-1 pr-1"></div>
-                </div>
-            </div>
-        </div>
-    </div>
+      const record = {
+        id: existingItem ? existingItem.id : 'item-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        title,
+        category,
+        meta,
+        desc,
+        posterDataUrl,
+        movieKey: category === 'turkish_series' ? null : state.draftMovieKey,
+        episodes: normalizedEpisodes,
+        createdAt: existingItem ? existingItem.createdAt : Date.now(),
+      };
 
-    <!-- =====================================================================
-         نافذة تأكيد الحذف
-    ====================================================================== -->
-    <div id="deleteConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 glass-modal-backdrop">
-        <div class="glass-panel bg-white/95 rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border border-white">
-            <div class="w-14 h-14 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3 text-2xl font-black">
-                🗑️
-            </div>
-            <h3 class="text-lg font-black text-slate-900 mb-2">حذف العمل نهائياً؟</h3>
-            <p id="deleteItemNameText" class="text-xs sm:text-sm text-slate-500 mb-5 font-semibold"></p>
-            <div class="flex items-center justify-center gap-3">
-                <button type="button" onclick="window.closeDeleteModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer">
-                    تراجع
-                </button>
-                <button type="button" id="confirmDeleteBtn" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-lg shadow-red-500/30 cursor-pointer">
-                    نعم، احذف
-                </button>
-            </div>
-        </div>
-    </div>
+      await saveItemToStorage(record);
+      state.items = await loadAllItemsFromStorage();
+      closePublishModal();
+      renderAll();
+      showToast(existingItem ? 'تم حفظ التعديلات بنجاح' : 'تم نشر العمل بنجاح');
+    }
 
-    <!-- حاوية الإشعارات العائمة -->
-    <div id="toastContainer" class="fixed bottom-4 left-4 right-4 sm:right-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    async function deleteItem(id) {
+      await deleteItemFromStorage(id);
+      state.items = await loadAllItemsFromStorage();
+      renderAll();
+      showToast('تم حذف العمل');
+    }
 
-    <!-- =====================================================================
-         البرمجة الكاملة لمنصة Vie Tv مع تخزين متدرج مضمون
-    ====================================================================== -->
-    <script>
-        (function () {
-            const DB_NAME = 'VieTvDB_v2';
-            const DB_VERSION = 1;
-            const STORE_MEDIA = 'media_items';
-            const STORE_FILES = 'video_blobs';
+    async function openPlayer(id) {
+      const item = state.items.find((x) => x.id === id);
+      if (!item) return;
 
-            let dbInstance = null;
-            let useMemoryFallback = false;
-            let memoryMediaStore = new Map();
-            let memoryBlobStore = new Map();
+      state.currentPlayingItemId = item.id;
+      document.getElementById('playerTitle').textContent = item.title;
+      document.getElementById('playerSubtitle').textContent = `${getCategoryLabel(item.category)}${item.meta ? ' • ' + item.meta : ''}`;
+      document.getElementById('playerDesc').textContent = item.desc || '';
 
-            let mediaList = [];
-            let currentFilter = 'all';
-            let currentSearchQuery = '';
-            let itemToDeleteId = null;
+      const isSeries = item.category === 'turkish_series';
+      const sidebar = document.getElementById('episodesSidebar');
+      const mainCol = document.getElementById('playerMainCol');
 
-            let tempPosterBase64 = '';
-            let tempMovieBlob = null;
-            let tempMovieFileName = '';
-            let tempMovieFileSize = 0;
-            let existingMovieBlobId = null;
-            let activeObjectUrls = [];
+      const quickAddBtn = document.getElementById('quickAddEpisodeBtn');
+      quickAddBtn.onclick = () => {
+        closePlayerModal();
+        openEditModal(item.id);
+      };
 
-            // =================================================================
-            // 1. طبقة التخزين الذكية (تحاول IndexedDB ثم تنتقل للذاكرة تلقائياً)
-            // =================================================================
-            function activateMemoryFallback(reason) {
-                if (!useMemoryFallback) {
-                    useMemoryFallback = true;
-                    const banner = document.getElementById('storageModeBanner');
-                    if (banner) banner.classList.remove('hidden');
-                    console.warn('Vie Tv switched to memory fallback:', reason);
-                }
-            }
+      if (isSeries) {
+        sidebar.classList.remove('hidden');
+        mainCol.className = 'lg:col-span-8 space-y-3';
+        const episodes = Array.isArray(item.episodes) ? item.episodes : [];
+        const listEl = document.getElementById('playerEpisodesList');
 
-            function initStorage() {
-                return new Promise((resolve) => {
-                    try {
-                        if (!window.indexedDB) {
-                            activateMemoryFallback('IndexedDB غير متوفر');
-                            resolve();
-                            return;
-                        }
-                        const req = window.indexedDB.open(DB_NAME, DB_VERSION);
-                        req.onupgradeneeded = function (event) {
-                            const db = event.target.result;
-                            if (!db.objectStoreNames.contains(STORE_MEDIA)) {
-                                db.createObjectStore(STORE_MEDIA, { keyPath: 'id' });
-                            }
-                            if (!db.objectStoreNames.contains(STORE_FILES)) {
-                                db.createObjectStore(STORE_FILES, { keyPath: 'blobId' });
-                            }
-                        };
-                        req.onsuccess = function (event) {
-                            dbInstance = event.target.result;
-                            resolve();
-                        };
-                        req.onerror = function (event) {
-                            activateMemoryFallback(event.target.error || 'رفض فتح IndexedDB');
-                            resolve();
-                        };
-                        req.onblocked = function () {
-                            activateMemoryFallback('IndexedDB محظور');
-                            resolve();
-                        };
-                    } catch (err) {
-                        activateMemoryFallback(err.message);
-                        resolve();
-                    }
-                });
-            }
+        if (!episodes.length) {
+          listEl.innerHTML = `<p class="text-xs text-pistachio-200/70">لم يتم تحميل حلقات بعد. اضغط "+ إضافة حلقة" لتحميل حلقات من هاتفك.</p>`;
+          loadVideoIntoPlayer(null);
+        } else {
+          listEl.innerHTML = episodes
+            .map((ep, index) => `
+              <button
+                type="button"
+                id="epPlayBtn-${index}"
+                onclick="playSeriesEpisode('${item.id}', ${index})"
+                class="w-full text-right rounded-xl px-3 py-2.5 text-xs font-bold bg-white/5 hover:bg-pistachio-400/15 text-pistachio-200 border border-pistachio-400/20 cursor-pointer transition flex items-center justify-between gap-2"
+              >
+                <span class="truncate">${escapeHtml(ep.title || `الحلقة ${index + 1}`)}</span>
+                <span class="text-[10px] text-pistachio-300 shrink-0">${ep.videoKey ? 'جاهزة' : 'بدون ملف'}</span>
+              </button>
+            `)
+            .join('');
+          await playSeriesEpisode(item.id, 0);
+        }
+      } else {
+        sidebar.classList.add('hidden');
+        mainCol.className = 'lg:col-span-12 space-y-3';
+        await loadVideoIntoPlayer(item.movieKey);
+      }
 
-            async function loadAllMedia() {
-                if (useMemoryFallback || !dbInstance) {
-                    mediaList = Array.from(memoryMediaStore.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    return mediaList;
-                }
-                return new Promise((resolve) => {
-                    try {
-                        const tx = dbInstance.transaction(STORE_MEDIA, 'readonly');
-                        const store = tx.objectStore(STORE_MEDIA);
-                        const req = store.getAll();
-                        req.onsuccess = () => {
-                            mediaList = (req.result || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                            mediaList.forEach(m => memoryMediaStore.set(m.id, m));
-                            resolve(mediaList);
-                        };
-                        req.onerror = () => {
-                            activateMemoryFallback('خطأ قراءة IndexedDB');
-                            mediaList = Array.from(memoryMediaStore.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                            resolve(mediaList);
-                        };
-                    } catch (err) {
-                        activateMemoryFallback(err.message);
-                        mediaList = Array.from(memoryMediaStore.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                        resolve(mediaList);
-                    }
-                });
-            }
+      document.getElementById('playerModal').classList.remove('hidden');
+    }
 
-            async function saveMediaRecord(record) {
-                memoryMediaStore.set(record.id, record);
-                if (useMemoryFallback || !dbInstance) return;
+    async function playSeriesEpisode(itemId, index) {
+      const item = state.items.find((x) => x.id === itemId);
+      if (!item || !Array.isArray(item.episodes) || !item.episodes[index]) return;
 
-                return new Promise((resolve) => {
-                    try {
-                        const tx = dbInstance.transaction(STORE_MEDIA, 'readwrite');
-                        const store = tx.objectStore(STORE_MEDIA);
-                        const req = store.put(record);
-                        req.onsuccess = () => resolve();
-                        req.onerror = () => {
-                            activateMemoryFallback('تعذر الحفظ الدائم في IndexedDB');
-                            resolve();
-                        };
-                    } catch (err) {
-                        activateMemoryFallback(err.message);
-                        resolve();
-                    }
-                });
-            }
+      document.querySelectorAll('#playerEpisodesList button').forEach((btn, idx) => {
+        if (idx === index) {
+          btn.className = 'w-full text-right rounded-xl px-3 py-2.5 text-xs font-extrabold pistachio-btn cursor-pointer transition flex items-center justify-between gap-2';
+        } else {
+          btn.className = 'w-full text-right rounded-xl px-3 py-2.5 text-xs font-bold bg-white/5 hover:bg-pistachio-400/15 text-pistachio-200 border border-pistachio-400/20 cursor-pointer transition flex items-center justify-between gap-2';
+        }
+      });
 
-            async function saveVideoBlob(blobId, fileBlob, fileName, fileSize) {
-                const payload = { blobId, blob: fileBlob, fileName, fileSize };
-                memoryBlobStore.set(blobId, payload);
+      const ep = item.episodes[index];
+      document.getElementById('playerSubtitle').textContent = `${item.title} — ${ep.title || `الحلقة ${index + 1}`}`;
+      await loadVideoIntoPlayer(ep.videoKey);
+    }
 
-                if (useMemoryFallback || !dbInstance) return blobId;
+    async function loadVideoIntoPlayer(mediaKey) {
+      const video = document.getElementById('mainVideoPlayer');
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
 
-                return new Promise((resolve) => {
-                    try {
-                        const tx = dbInstance.transaction(STORE_FILES, 'readwrite');
-                        const store = tx.objectStore(STORE_FILES);
-                        const req = store.put(payload);
-                        req.onsuccess = () => resolve(blobId);
-                        req.onerror = () => {
-                            activateMemoryFallback('حجم الفيديو أو قيود المتصفح فعّلت الذاكرة الفورية');
-                            resolve(blobId);
-                        };
-                    } catch (err) {
-                        activateMemoryFallback(err.message);
-                        resolve(blobId);
-                    }
-                });
-            }
+      if (!mediaKey) {
+        showToast('لم يتم إرفاق ملف فيديو بعد؛ يمكنك إضافته من زر تعديل');
+        return;
+      }
 
-            async function getVideoBlob(blobId) {
-                if (memoryBlobStore.has(blobId)) {
-                    return memoryBlobStore.get(blobId);
-                }
-                if (useMemoryFallback || !dbInstance) return null;
+      const url = await getMediaUrl(mediaKey);
+      if (!url) {
+        showToast('اختر ملف الفيديو من الهاتف لإعادة تشغيله');
+        return;
+      }
 
-                return new Promise((resolve) => {
-                    try {
-                        const tx = dbInstance.transaction(STORE_FILES, 'readonly');
-                        const store = tx.objectStore(STORE_FILES);
-                        const req = store.get(blobId);
-                        req.onsuccess = () => {
-                            if (req.result) memoryBlobStore.set(blobId, req.result);
-                            resolve(req.result || null);
-                        };
-                        req.onerror = () => resolve(null);
-                    } catch (err) {
-                        resolve(null);
-                    }
-                });
-            }
+      video.src = url;
+      video.load();
+      video.play().catch(() => {});
+    }
 
-            async function deleteVideoBlob(blobId) {
-                if (!blobId) return;
-                memoryBlobStore.delete(blobId);
-                if (useMemoryFallback || !dbInstance) return;
+    function closePlayerModal() {
+      const video = document.getElementById('mainVideoPlayer');
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      document.getElementById('playerModal').classList.add('hidden');
+    }
 
-                return new Promise((resolve) => {
-                    try {
-                        const tx = dbInstance.transaction(STORE_FILES, 'readwrite');
-                        const store = tx.objectStore(STORE_FILES);
-                        const req = store.delete(blobId);
-                        req.onsuccess = () => resolve();
-                        req.onerror = () => resolve();
-                    } catch (err) {
-                        resolve();
-                    }
-                });
-            }
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
-            async function deleteMediaCompletely(item) {
-                if (item.movieBlobId) await deleteVideoBlob(item.movieBlobId);
-                if (Array.isArray(item.episodes)) {
-                    for (const ep of item.episodes) {
-                        if (ep.blobId) await deleteVideoBlob(ep.blobId);
-                    }
-                }
-                memoryMediaStore.delete(item.id);
-                if (useMemoryFallback || !dbInstance) return;
+    function escapeAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
 
-                return new Promise((resolve) => {
-                    try {
-                        const tx = dbInstance.transaction(STORE_MEDIA, 'readwrite');
-                        const store = tx.objectStore(STORE_MEDIA);
-                        const req = store.delete(item.id);
-                        req.onsuccess = () => resolve();
-                        req.onerror = () => resolve();
-                    } catch (err) {
-                        resolve();
-                    }
-                });
-            }
-
-            // =================================================================
-            // 2. اختيار البوستر والفيديوهات والحلقات من الهاتف
-            // =================================================================
-            window.handlePosterFileSelect = function (event) {
-                try {
-                    const file = event.target.files && event.target.files[0];
-                    if (!file) return;
-
-                    const statusEl = document.getElementById('posterStatusText');
-                    statusEl.textContent = 'جاري معالجة الصورة...';
-
-                    const reader = new FileReader();
-                    reader.onload = function (e) {
-                        const img = new Image();
-                        img.onload = function () {
-                            const canvas = document.createElement('canvas');
-                            const maxWidth = 550;
-                            const scale = img.width > maxWidth ? (maxWidth / img.width) : 1;
-                            canvas.width = Math.round(img.width * scale);
-                            canvas.height = Math.round(img.height * scale);
-                            const ctx = canvas.getContext('2d');
-                            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-                            tempPosterBase64 = canvas.toDataURL('image/jpeg', 0.82);
-                            document.getElementById('posterPreviewImg').src = tempPosterBase64;
-                            statusEl.innerHTML = `<span class="text-emerald-600">✓ ${escapeHTML(file.name)}</span>`;
-                        };
-                        img.src = e.target.result;
-                    };
-                    reader.readAsDataURL(file);
-                } catch (err) {
-                    showToast('تعذر اختيار البوستر: ' + err.message, 'error');
-                }
-            };
-
-            window.handleMovieFileSelect = function (event) {
-                try {
-                    const file = event.target.files && event.target.files[0];
-                    if (!file) return;
-
-                    tempMovieBlob = file;
-                    tempMovieFileName = file.name;
-                    tempMovieFileSize = file.size;
-
-                    document.getElementById('movieFileStatus').innerHTML =
-                        `<span class="text-emerald-700 font-extrabold">✓ ${escapeHTML(file.name)} (${formatBytes(file.size)})</span>`;
-                } catch (err) {
-                    showToast('تعذر اختيار ملف الفيلم: ' + err.message, 'error');
-                }
-            };
-
-            window.addEpisodeRow = function (epData = null) {
-                const container = document.getElementById('episodesContainer');
-                const nextNum = container.children.length + 1;
-                const epTitle = epData ? epData.title : `الحلقة ${nextNum}`;
-                const existingBlobId = epData ? (epData.blobId || '') : '';
-                const existingFileName = epData ? (epData.fileName || '') : '';
-                const existingFileSize = epData ? (epData.fileSize || 0) : 0;
-                const existingUrl = epData ? (epData.url || '') : '';
-
-                const row = document.createElement('div');
-                row.className = 'episode-row bg-white p-3 rounded-2xl border border-yellow-200 shadow-sm space-y-2';
-                row.dataset.existingBlobId = existingBlobId;
-                row.dataset.existingFileName = existingFileName;
-                row.dataset.existingFileSize = existingFileSize;
-
-                const statusText = existingBlobId
-                    ? `<span class="text-emerald-700 font-extrabold">✓ محفوظ: ${escapeHTML(existingFileName)} (${formatBytes(existingFileSize)})</span>`
-                    : (existingUrl
-                        ? `<span class="text-amber-700 font-bold">رابط خارجي مرفق</span>`
-                        : `<span class="text-slate-400">لم يتم اختيار فيديو الحلقة بعد</span>`);
-
-                row.innerHTML = `
-                    <div class="flex items-center gap-2">
-                        <span class="ep-index w-7 h-7 rounded-lg bg-yellow-400 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">${nextNum}</span>
-                        <input type="text" class="ep-title glass-input flex-1 px-3 py-1.5 rounded-xl text-xs font-extrabold" value="${escapeHTML(epTitle)}" placeholder="اسم أو رقم الحلقة" required>
-                        <button type="button" onclick="window.removeEpisodeRow(this)" class="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-black cursor-pointer">
-                            حذف
-                        </button>
-                    </div>
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                        <label class="inline-flex items-center justify-center gap-1.5 bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-black text-xs px-3.5 py-2 rounded-xl shadow-sm cursor-pointer active:scale-95 shrink-0">
-                            <span>📱 اختيار فيديو الحلقة من الهاتف</span>
-                            <input type="file" accept="video/*" onchange="window.handleEpisodeFileChange(this)" class="hidden">
-                        </lab
+    window.addEventListener('DOMContentLoaded', async () => {
+      state.items = [...DEFAULT_ITEMS];
+      renderAll();
+      state.items = await loadAllItemsFromStorage();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
